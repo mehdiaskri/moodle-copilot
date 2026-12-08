@@ -1,0 +1,6 @@
+{
+  "name": "AcademiaOS",
+  "description": "Autonomous agentic syllabus synthesis, Moodle headless sync & Socratic research intelligence for Data Science & CS undergraduates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Apple / Things Signature Accent — Cobalt Blue */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+
+  /* Soft, desaturated native macOS/iOS course tints */
+  --color-pastel-blue: #edf4ff;
+  --color-pastel-blue-border: #d4e4fc;
+  --color-pastel-cyan: #edf7f9;
+  --color-pastel-cyan-border: #d0eaef;
+  --color-pastel-purple: #f1f3fb;
+  --color-pastel-purple-border: #dce2f4;
+  --color-pastel-peach: #fbf1f0;
+  --color-pastel-peach-border: #f2dcd9;
+  --color-pastel-amber: #fbf6eb;
+  --color-pastel-amber-border: #efe2c4;
+  --color-pastel-rose: #f9f0f3;
+  --color-pastel-rose-border: #edd7df;
+  --color-pastel-emerald: #edf7f2;
+  --color-pastel-emerald-border: #cde8dc;
+  --color-pastel-orange: #faf3ec;
+  --color-pastel-orange-border: #efdcca;
+
+  --shadow-glass: 0 8px 32px 0 rgba(17, 24, 39, 0.08);
+  --shadow-glass-subtle: 0 4px 20px 0 rgba(17, 24, 39, 0.04);
+  --shadow-float: 0 14px 34px -8px rgba(17, 24, 39, 0.12);
+  --shadow-pill: 0 2px 8px rgba(17, 24, 39, 0.05);
+  --shadow-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  body {
+    background-color: #f6f7f9;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(37, 99, 235, 0.065) 0px, transparent 52%),
+      radial-gradient(at 88% 12%, rgba(148, 163, 184, 0.09) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(226, 232, 240, 0.25) 0px, transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #111827;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Soft iOS style scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Glassmorphic utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* Refined iOS Glass System (floating chrome & overlays only, zero nested blurs) */
+.ios-glass-chrome {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 24px -4px rgba(15, 23, 42, 0.05);
+}
+
+.ios-glass-pill {
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 10px -2px rgba(15, 23, 42, 0.06);
+}
+.ios-glass-pill:hover,
+.ios-glass-pill:focus {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.ios-glass-island {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.88) 0%,
+    rgba(15, 23, 42, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px -6px rgba(15, 23, 42, 0.28);
+}
+
+.ios-glass-toast {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.84) 0%,
+    rgba(15, 23, 42, 0.9) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 36px -8px rgba(15, 23, 42, 0.32);
+}
+
+/* Single-pass modal glass: scrim dims without blurring so the modal owns the GPU blur */
+.ios-glass-backdrop {
+  background: rgba(15, 23, 42, 0.28);
+}
+
+.ios-glass-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 24px 60px -12px rgba(15, 23, 42, 0.18),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-card,
+  .ios-glass-chrome,
+  .ios-glass-modal {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .ios-glass-toast {
+    background: rgb(15, 23, 42);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.pill-inset {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* Waveform voice animation effect */
+@keyframes pulseWave {
+  0%, 100% {
+    height: 6px;
+  }
+  50% {
+    height: 22px;
+  }
+}
+
+.wave-bar {
+  animation: pulseWave 1.4s ease-in-out infinite;
+}
+.wave-bar-paused {
+  animation-play-state: paused;
+}
+.wave-bar:nth-child(2n) {
+  animation-delay: 0.2s;
+}
+.wave-bar:nth-child(3n) {
+  animation-delay: 0.4s;
+}
+.wave-bar:nth-child(4n) {
+  animation-delay: 0.15s;
+}
+.wave-bar:nth-child(5n) {
+  animation-delay: 0.35s;
+}
+
+/* Shimmer Skeleton for Light Glass */
+@keyframes shimmerWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(226, 232, 240, 0.65);
+}
+
+.shimmer-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: shimmerWave 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.btn-tactile {
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.btn-tactile:hover {
+  transform: translateY(-1px);
+}
+.btn-tactile:active {
+  transform: scale(0.96) translateY(0.5px);
+}
+
+/* KaTeX math rendering inside Markdown chat bubbles */
+.math-markdown .katex,
+.math-markdown .katex * {
+  box-sizing: content-box;
+}
+.math-markdown .katex {
+  font-size: 1.15em;
+  line-height: 1.2;
+  color: #0f172a;
+}
+.math-markdown-compact .katex {
+  font-size: 1.08em;
+}
+.math-markdown .katex-display {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1.1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 0.85rem;
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+.math-markdown .katex-display > .katex {
+  font-size: 1.22em;
+}
+.math-markdown-compact .katex-display {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.65rem;
+}
+.math-markdown-compact .katex-display > .katex {
+  font-size: 1.1em;
+}
+.math-markdown-inverted .katex {
+  color: inherit;
+}
+.math-markdown-inverted .katex-display {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+}

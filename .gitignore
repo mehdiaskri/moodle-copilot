@@ -1,0 +1,56 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Browser sessions & cookies
+cookies.json
+xmum_cookies.json
+*cookies*.json
+moodle_config.json
+
+# AI Studio temporary artifacts
+.aistudio/
+
+# Local databases & personal academic data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+downloads/
+xmum_portal/snapshots/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / Frontend (academiaos)
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Rust / Tauri (academiaos/src-tauri)
+academiaos/src-tauri/target/
+**/src-tauri/target/
+
+# Logs & OS / IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
